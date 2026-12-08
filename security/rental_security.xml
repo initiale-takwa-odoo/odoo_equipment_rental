@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Groupe 1 : Utilisateur Location -->
+    <record id="group_rental_user" model="res.groups">
+        <field name="name">Location Matériel : Utilisateur</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- Groupe 2 : Responsable Location -->
+    <record id="group_rental_manager" model="res.groups">
+        <field name="name">Location Matériel : Responsable</field>
+        <field name="implied_ids" eval="[(4, ref('group_rental_user'))]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+</odoo>

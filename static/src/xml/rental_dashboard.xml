@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="odoo_equipment_rental.RentalDashboard">
+        <div class="o_rental_dashboard p-4">
+            <h2 class="mb-4">📊 Tableau de Bord - Location de Matériel</h2>
+            <div class="row g-3">
+                <!-- Carte 1 : Locations Actives -->
+                <div class="col-md-4">
+                    <div class="card border-primary shadow-sm h-100" style="cursor: pointer;" t-on-click="() => this.openOrders('picked_up')">
+                        <div class="card-body text-center">
+                            <h5 class="card-title text-primary">Locations en Cours</h5>
+                            <p class="display-4 fw-bold my-2" t-esc="state.active_count"/>
+                            <small class="text-muted">Cliquez pour voir les contrats</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Carte 2 : Locations en Retard -->
+                <div class="col-md-4">
+                    <div class="card border-danger shadow-sm h-100" style="cursor: pointer;" t-on-click="() => this.openOrders('late')">
+                        <div class="card-body text-center">
+                            <h5 class="card-title text-danger">Locations en Retard</h5>
+                            <p class="display-4 fw-bold text-danger my-2" t-esc="state.late_count"/>
+                            <small class="text-muted">Action requise</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Carte 3 : Matériel Disponible -->
+                <div class="col-md-4">
+                    <div class="card border-success shadow-sm h-100">
+                        <div class="card-body text-center">
+                            <h5 class="card-title text-success">Équipements Disponibles</h5>
+                            <p class="display-4 fw-bold text-success my-2" t-esc="state.available_products"/>
+                            <small class="text-muted">Prêts à être loués</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

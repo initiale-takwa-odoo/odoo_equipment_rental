@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Action : Liste des contrats de location (filtre is_rental_order = True par défaut) -->
+    <record id="action_rental_orders" model="ir.actions.act_window">
+        <field name="name">Contrats de Location</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">list,kanban,form,calendar,pivot,graph</field>
+        <field name="domain">[('is_rental_order', '=', True)]</field>
+        <field name="context">{'default_is_rental_order': True}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Créez votre premier contrat de location !
+            </p>
+        </field>
+    </record>
+
+    <!-- Action : Catalogue du matériel louable -->
+    <record id="action_rental_products" model="ir.actions.act_window">
+        <field name="name">Matériel à Louer</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">[('is_rental', '=', True)]</field>
+        <field name="context">{'default_is_rental': True}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Ajoutez un équipement disponible à la location.
+            </p>
+        </field>
+    </record>
+
+    <record id="action_rental_dashboard" model="ir.actions.client">
+        <field name="name">Tableau de Bord</field>
+        <field name="tag">rental_dashboard_tag</field>
+    </record>
+
+
+    <!-- Menu principal dans la grille d'applications Odoo -->
+    <menuitem id="menu_rental_root"
+              name="Location Matériel 📋"
+              web_icon="sale_management,static/description/icon.png"
+              sequence="10"/>
+
+    <!-- Sous-menus -->
+    <menuitem id="menu_rental_dashboard"
+              name="Tableau de Bord"
+              parent="menu_rental_root"
+              action="action_rental_dashboard"
+              sequence="5"/>
+              
+    <menuitem id="menu_rental_orders"
+              name="Contrats de Location"
+              parent="menu_rental_root"
+              action="action_rental_orders"
+              sequence="10"/>
+
+    <menuitem id="menu_rental_products"
+              name="Équipements"
+              parent="menu_rental_root"
+              action="action_rental_products"
+              sequence="20"/>
+    
+</odoo>

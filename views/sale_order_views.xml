@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_rental" model="ir.ui.view">
+        <field name="name">sale.order.form.rental</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_pickup_equipment" string="Sortie Matériel" type="object"
+                        class="btn-primary" invisible="not is_rental_order or rental_status != 'draft'"/>
+                <button name="action_return_equipment" string="Retour Matériel" type="object"
+                        class="btn-success" invisible="not is_rental_order or rental_status not in ('picked_up', 'late')"/>
+                <field name="rental_status" widget="statusbar"
+                       statusbar_visible="draft,picked_up,returned" invisible="not is_rental_order"/>
+            </xpath>
+            <xpath expr="//group[@name='sale_header']" position="after">
+                <group string="Paramètres de Location" invisible="not is_rental_order">
+                    <group>
+                        <field name="is_rental_order"/>
+                        <field name="rental_start_date" required="is_rental_order"/>
+                        <field name="rental_end_date" required="is_rental_order"/>
+                    </group>
+                    <group>
+                        <field name="rental_duration_days"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>
